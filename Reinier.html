@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Persona - Rainer Arroyo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .persona-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .persona-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .persona-title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .content {
+            padding: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-content {
+            color: #4b5563;
+            line-height: 1.7;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .info-value {
+            color: #6b7280;
+            text-align: right;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0.25rem;
+            border: 1px solid #dbeafe;
+        }
+
+        .quote {
+            background: #f8fafc;
+            border-left: 4px solid #4f46e5;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: #4f46e5;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .timestamp {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+
+        .pain-point {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .pain-point-title {
+            font-weight: 600;
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+
+        .improvement-area {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .improvement-title {
+            font-weight: 600;
+            color: #16a34a;
+            margin-bottom: 0.5rem;
+        }
+
+        .full-width-section {
+            grid-column: 1 / -1;
+        }
+
+        .methodology-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .methodology-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Iconos específicos para cada sección */
+        .demo-icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .professional-icon { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .motivation-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .knowledge-icon { background: linear-gradient(135deg, #10b981, #059669); }
+        .process-icon { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .challenges-icon { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .needs-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .philosophy-icon { background: linear-gradient(135deg, #84cc16, #65a30d); }
+    </style>
+</head>
+<body>
+    <div class="persona-card">
+        <div class="header">
+            <div class="header-content">
+                <div class="avatar">RA</div>
+                <h1 class="persona-name">Rainer Arroyo</h1>
+                <p class="persona-title">Director de Innovación y Emprendimiento en UPAO</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="grid">
+                <!-- Información Demográfica -->
+                <div class="section">
+                    <div class="section-title">
+                        <div class="section-icon demo-icon">👤</div>
+                        Información Demográfica
+                    </div>
+                    <div class="section-content">
+                        <div class="info-item">
+                            <span class="info-label">Nombre:</span>
+                            <span class="info-value">Rainer Arroyo</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Cargo Principal:</span>
+                            <span class="info-value">Jefe Oficina de Innovación</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Cargo Adicional:</span>
+                            <span class="info-value">Director del Hub Digital</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Experiencia:</span>
+                            <span class="info-value">8+ años</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Organización:</span>
+                            <span class="info-value">UPAO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Perfil Profesional -->
+                <div class="section">
+                    <div class="section-title">
+                        <div class="section-icon professional-icon">💼</div>
+                        Perfil Profesional
+                    </div>
+                    <div class="section-content">
+                        <h4>Responsabilidades:</h4>
+                        <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                            <li>Desarrolla programas para startups</li>
+                            <li>Transforma ideas en propuestas validadas</li>
+                            <li>Lidera procesos de incubación completos</li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 1.5rem;">Metodologías que Domina:</h4>
+                        <div class="methodology-list">
+                            <div class="methodology-item">Lean Startup</div>
+                            <div class="methodology-item">Customer Development</div>
+                            <div class="methodology-item">Global Meetings</div>
+                            <div class="methodology-item">Testing Business Ideas</div>
+                            <div class="methodology-item">Job-to-be-done</div>
+                            <div class="methodology-item">Lean Canvas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Motivaciones -->
+                <div class="section">
+                    <div class="section-title">
+                        <div class="section-icon motivation-icon">🚀</div>
+                        Motivaciones y Drivers
+                    </div>
+                    <div class="section-content">
+                        <div class="quote">
+                            Siempre me ha apasionado primero la tecnología y siempre detrás de eso me busca cuestionar mucho la forma en que se hacen las cosas
+                        </div>
+                        
+                        <h4>Filosofía de Trabajo:</h4>
+                        <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+                            <li>Cree que siempre hay una mejor forma</li>
+                            <li>Busca desarrollar soluciones a problemas actuales</li>
+                            <li>Su curiosidad lo llevó a la innovación</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Conocimientos -->
+                <div class="section">
+                    <div class="section-title">
+                        <div class="section-icon knowledge-icon">🧠</div>
+                        Conocimientos y Expertise
+                    </div>
+                    <div class="section-content">
+                        <h4>Define Lean Startup como metodología basada en:</h4>
+                        <div class="tag">Aprendizaje validado</div>
+                        <div class="tag">Construcción orientada al cliente</div>
+                        <div class="tag">Iteración continua</div>
+                        <div class="tag">Co-creación</div>
+                        
+                        <h4 style="margin-top: 1.5rem;">Clasificación de Hipótesis:</h4>
+                        <div class="methodology-list">
+                            <div class="methodology-item" style="background: #fef2f2;">Deseabilidad</div>
+                            <div class="methodology-item" style="background: #fff7ed;">Viabilidad</div>
+                            <div class="methodology-item" style="background: #f0fdf4;">Factibilidad</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proceso Actual -->
+                <div class="section full-width-section">
+                    <div class="section-title">
+                        <div class="section-icon process-icon">⚙️</div>
+                        Proceso de Trabajo Actual
+                    </div>
+                    <div class="section-content">
+                        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                            <div>
+                                <h4>1. Etapa de Business Design</h4>
+                                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; color: #6b7280;">
+                                    <li>Creación de Lean Canvas</li>
+                                    <li>Hipótesis de segmento</li>
+                                    <li>Hipótesis de alternativas existentes</li>
+                                    <li>Hipótesis de problemas actuales</li>
+                                    <li>Hipótesis de propuesta de valor</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4>2. Implementación de Experimentos</h4>
+                                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; color: #6b7280;">
+                                    <li>Experimentos de exploración</li>
+                                    <li>Entrevistas amplia/estrecha</li>
+                                    <li>Búsqueda de usuarios recientes (30 días)</li>
+                                    <li>Análisis de alternativas fallidas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pain Points -->
+                <div class="section full-width-section">
+                    <div class="section-title">
+                        <div class="section-icon challenges-icon">⚠️</div>
+                        Pain Points y Desafíos
+                    </div>
+                    <div class="section-content">
+                        <div class="pain-point">
+                            <div class="pain-point-title">1. Redacción de Hipótesis</div>
+                            Los emprendedores luchan por redactar hipótesis que cumplan criterios de validación
+                        </div>
+                        
+                        <div class="pain-point">
+                            <div class="pain-point-title">2. Clasificación de Hipótesis</div>
+                            Dificultad para identificar qué hipótesis tienen alto nivel de incertidumbre vs. suficiente evidencia
+                        </div>
+                        
+                        <div class="pain-point">
+                            <div class="pain-point-title">3. Diseño de Experimentos</div>
+                            Problemas para combinar experimentos según incertidumbre, tipo de negocio y tipo de cliente
+                        </div>
+                        
+                        <div class="pain-point">
+                            <div class="pain-point-title">4. Contacto con Clientes - MAYOR DESAFÍO</div>
+                            Dificultad para conseguir clientes, agendar reuniones y establecer comunicación directa
+                        </div>
+
+                        <div class="quote">
+                            La única forma de que un emprendedor tenga éxito es la velocidad con la que aprende de su cliente
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Necesidades -->
+                <div class="section">
+                    <div class="section-title">
+                        <div class="section-icon needs-icon">🎯</div>
+                        Necesidades de Mejora
+                    </div>
+                    <div class="section-content">
+                        <div class="improvement-area">
+                            <div class="improvement-title">1. Generación de hipótesis</div>
+                            Proceso más efectivo y estructurado
+                        </div>
+                        
+                        <div class="improvement-area">
+                            <div class="improvement-title">2. Clasificación con evidencia</div>
+                            Mejor criterio para evaluar nivel de incertidumbre
+                        </div>
+                        
+                        <div class="improvement-area">
+                            <div class="improvement-title">3. Rutas de experimentos</div>
+                            Equilibrio entre velocidad, costo y aprendizaje
+                        </div>
+                        
+                        <div class="improvement-area">
+                            <div class="improvement-title">4. Tecnología para insights</div>
+                            Análisis rápido basado en evidencias existentes
+                        </div>
+
+                        <h4 style="margin-top: 1.5rem;">Tecnologías Específicas Visualizadas:</h4>
+                        <div class="tag">Prospección automatizada</div>
+                        <div class="tag">Entrevistas automatizadas</div>
+                        <div class="tag">Usuarios sintéticos</div>
+                        <div class="tag">Prototipos rápidos con IA</div>
+                    </div>
+                </div>
+
+                <!-- Filosofía -->
+                <div class="section">
+                    <div class="section-title">
+                        <div class="section-icon philosophy-icon">💭</div>
+                        Filosofía de Validación
+                    </div>
+                    <div class="section-content">
+                        <div class="quote">
+                            La única manera de validar una hipótesis o invalidar la hipótesis es en base a evidencia. Y la evidencia tiene que ser una evidencia de primera fuente con el cliente
+                        </div>
+                        
+                        <h4>Métricas de Éxito:</h4>
+                        <ol style="margin: 1rem 0; padding-left: 1.5rem;">
+                            <li><strong>Velocidad de ejecución</strong> de experimentos</li>
+                            <li><strong>Gestión del conocimiento</strong> obtenido</li>
+                            <li><strong>Impacto del aprendizaje</strong> en el modelo</li>
+                        </ol>
+                        
+                        <p><strong>Apertura a Colaboración:</strong> Alto interés en soluciones que se alineen con procesos actuales y puedan utilizarse en programas de incubación</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
